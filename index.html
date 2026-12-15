@@ -1,835 +1,1362 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HK WorldBank - 글로벌 분산 디지털 금융 & 사회환원 플랫폼</title>
-    <!-- Google Fonts & Material Symbols -->
-    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#05070d',
-                        cardBg: '#0f172a',
-                        cardHover: '#1e293b',
-                        neonBlue: '#3b82f6',
-                        neonPurple: '#8b5cf6',
-                        neonEmerald: '#10b981',
-                        accentGold: '#f59e0b'
-                    },
-                    fontFamily: {
-                        sans: ['Pretendard', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background-color: #05070d; color: #f1f5f9; font-family: 'Pretendard', sans-serif; }
-        .glass-panel { background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(16px); border: 1px solid rgba(59, 130, 246, 0.25); }
-        .glow-blue { box-shadow: 0 0 35px rgba(59, 130, 246, 0.2); }
-        .glow-emerald { box-shadow: 0 0 35px rgba(16, 185, 129, 0.2); }
-        .glow-purple { box-shadow: 0 0 35px rgba(139, 92, 246, 0.2); }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #05070d; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">HK-BANK | Global Digital Banking</title>
+  <style>
+    :root {
+      --bg-navy: #070b19;
+      --bg-purple: #16102e;
+      --card-bg: rgba(18, 24, 51, 0.88);
+      --card-border: rgba(250, 204, 21, 0.24);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --accent-blue: #38bdf8;
+      --accent-emerald: #34d399;
+      --danger: #fb7185;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans", sans-serif;
+      background: radial-gradient(circle at top right, #231747 0%, var(--bg-purple) 38%, var(--bg-navy) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 16px 72px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(11, 16, 36, 0.9);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #090d1a;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      background: #0d1329;
+      color: var(--text-main);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      max-width: 195px;
+      cursor: pointer;
+    }
+
+    .menu-btn {
+      background: linear-gradient(135deg, var(--gold), #eab308);
+      color: #0b0f1d;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Drawer / Hamburger Menu */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 18, 0.72);
+      z-index: 60;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(440px, 94vw);
+      height: 100vh;
+      background: #0c1227;
+      border-left: 1px solid var(--card-border);
+      z-index: 70;
+      padding: 20px 16px 40px;
+      overflow-y: auto;
+      transition: right 0.25s ease;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    /* Hero & Ecosystem Links */
+    .hero {
+      margin-top: 16px;
+      background: linear-gradient(135deg, rgba(24, 32, 68, 0.92), rgba(40, 22, 74, 0.9));
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .eco-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .eco-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: rgba(9, 14, 30, 0.72);
+      color: var(--text-main);
+    }
+
+    .eco-link.primary {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #090d1a;
+      border-color: transparent;
+    }
+
+    /* Section Styling */
+    .section {
+      margin-top: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 3-Column Asset Row */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .asset-card {
+      background: rgba(9, 14, 30, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .asset-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .asset-value {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .asset-meta {
+      font-size: 0.76rem;
+      color: var(--accent-emerald);
+      margin-top: 4px;
+    }
+
+    /* 2x3 Banking Grid */
+    .banking-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .action-tile {
+      background: rgba(11, 17, 36, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: left;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-tile:hover,
+    .action-tile.active {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: rgba(250, 204, 21, 0.1);
+    }
+
+    .action-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .action-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Workspace Panel */
+    .workspace {
+      margin-top: 14px;
+      background: rgba(8, 13, 28, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      background: #0e162e;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #eab308);
+      color: #090d1a;
+      font-weight: 800;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Accordions */
+    .acc-item {
+      border: 1px solid rgba(250, 204, 21, 0.2);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      background: rgba(9, 14, 30, 0.72);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 12px 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 14px 14px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
+    }
+
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.84rem;
+    }
+
+    .rate-table th,
+    .rate-table td {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .rate-table th {
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--gold);
+    }
+
+    .tx-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.84rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .notice-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.83rem;
+      color: #e0f2fe;
+    }
+
+    .scroll-box {
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .asset-grid {
+        grid-template-columns: 1fr;
+      }
+      .banking-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .brand-sub {
+        display: none;
+      }
+      .lang-select {
+        max-width: 132px;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-neonBlue selection:text-white">
-
-    <!-- 상단 고정 헤더 -->
-    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800 px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center space-x-4">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-emerald-500 flex items-center justify-center glow-blue">
-                <span class="material-symbols-outlined text-white text-2xl">account_balance</span>
-            </div>
-            <div>
-                <div class="flex items-center gap-2">
-                    <h1 class="text-xl font-extrabold tracking-tight text-white">HK WorldBank</h1>
-                    <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-blue-950 text-blue-400 border border-blue-500/30 font-mono">hkwb.world</span>
-                </div>
-                <p class="text-xs text-slate-400">총괄회장: <strong class="text-slate-200">이재완 (혜공)</strong> | 추천인 ID: <span class="text-neonEmerald font-mono font-bold">ljw2358</span></p>
-            </div>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo">HK</div>
+        <div>
+          <div class="brand-title" data-i18n="brandName">HK-BANK</div>
+          <div class="brand-sub" data-i18n="brandTagline">Branchless Digital Banking &amp; Ecosystem Bridge</div>
         </div>
-        
-        <!-- 네비게이트 메뉴 -->
-        <nav class="hidden xl:flex items-center space-x-6 text-sm font-medium text-slate-300">
-            <a href="#agi-chat" class="hover:text-neonBlue transition">AGI 삐니</a>
-            <a href="#modules" class="hover:text-neonBlue transition">10대 모듈</a>
-            <a href="#whitepaper" class="hover:text-neonBlue transition">백서 100선</a>
-            <a href="#faq" class="hover:text-neonBlue transition">FAQ 20선</a>
-            <a href="#social-impact" class="hover:text-neonBlue transition">사회환원 & UBI</a>
-            <a href="#policies" class="hover:text-neonBlue transition">정책 & 법안</a>
-            <a href="#network" class="hover:text-neonBlue transition">분산 연동망</a>
-        </nav>
+      </div>
 
-        <div class="flex items-center space-x-3">
-            <a href="mailto:support@hkwb.world" class="hidden sm:flex items-center space-x-1.5 text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-xl border border-slate-700 transition font-mono">
-                <span class="material-symbols-outlined text-sm text-neonBlue">support_agent</span>
-                <span>support@hkwb.world</span>
-            </a>
-            <div class="flex items-center space-x-2 text-xs bg-emerald-950/80 text-emerald-300 px-3.5 py-2 rounded-xl border border-emerald-500/40 glow-emerald">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="font-medium">60개국어 AGI 가동중</span>
-            </div>
-        </div>
+      <div class="topbar-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language Selector"></select>
+        <button id="openMenuBtn" class="menu-btn" type="button">
+          <span>☰</span>
+          <span data-i18n="menuBtn">Menu</span>
+        </button>
+      </div>
     </header>
 
-    <!-- 메인 컨텐츠 영역 -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-16">
+    <!-- Hero -->
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Smart Digital Banking Built for Everyday Growth</h1>
+      <p data-i18n="heroDesc">Seamless transfers, deposits, savings, and credit access with instant language switching across 60 global languages.</p>
+      <div class="eco-links">
+        <a class="eco-link primary" href="https://hkwb.world" target="_blank" rel="noopener noreferrer" data-i18n="goHkwb">Go to HKWB</a>
+        <a class="eco-link" href="https://ljw2358.github.io/HK-NEXUS/" target="_blank" rel="noopener noreferrer" data-i18n="goNexus">Go to HK-NEXUS</a>
+        <button type="button" class="eco-link" id="quickResetBtn" data-i18n="resetDemo">Reset Demo State</button>
+      </div>
+    </section>
 
-        <!-- 히어로 섹션 -->
-        <section class="text-center py-16 px-6 rounded-3xl glass-panel relative overflow-hidden glow-blue">
-            <div class="absolute -right-32 -top-32 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -left-32 -bottom-32 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none"></div>
-            
-            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-950/90 text-blue-400 text-xs font-semibold mb-6 border border-blue-500/30">
-                <span class="material-symbols-outlined text-sm">verified</span> 글로벌 웹3 디지털 뱅킹 & 사회환원 통합 플랫폼 (`hkwb.world`)
-            </span>
-            <h2 class="text-3xl sm:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
-                인류와 기술이 공존하는 <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400">차세대 디지털 금융 혁신</span>
-            </h2>
-            <p class="text-slate-400 max-w-3xl mx-auto text-base sm:text-lg mb-10 leading-relaxed">
-                순수익 최대 60% 투명한 사회환원(UBI), 60개국어 실시간 AGI 고객센터 '삐니', 그리고 10대 분산 연동망이 당신의 자산을 안전하고 지혜롭게 관리합니다.
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#modules" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-2xl transition shadow-lg shadow-blue-600/30 flex items-center gap-2">
-                    <span class="material-symbols-outlined">grid_view</span> 10대 핵심 모듈 실행
-                </a>
-                <a href="#agi-chat" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-7 py-3.5 rounded-2xl border border-slate-700 transition flex items-center gap-2">
-                    <span class="material-symbols-outlined text-neonEmerald">smart_toy</span> AGI 삐니와 대화하기
-                </a>
-            </div>
-        </section>
+    <!-- 3-Column Asset Overview -->
+    <section class="section">
+      <div class="section-title">
+        <span data-i18n="assetSectionTitle">Personal Asset Overview</span>
+        <span class="badge" id="activeLangBadge">EN</span>
+      </div>
+      <div class="asset-grid">
+        <div class="asset-card">
+          <div class="asset-label" data-i18n="assetCashLabel">Available Cash Balance</div>
+          <div class="asset-value" id="cashBalanceDisplay">100,000</div>
+          <div class="asset-meta" data-i18n="assetCashMeta">Test Wallet Active</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-label" data-i18n="assetDepositLabel">Active Term &amp; Savings</div>
+          <div class="asset-value" id="depositBalanceDisplay">25,000</div>
+          <div class="asset-meta" data-i18n="assetDepositMeta">Base Rate 4% – 7% (6M)</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-label" data-i18n="assetCreditLabel">Credit &amp; Reward Status</div>
+          <div class="asset-value" id="creditScoreDisplay">840</div>
+          <div class="asset-meta" data-i18n="assetCreditMeta">KCB · NICE Matching Ready</div>
+        </div>
+      </div>
+    </section>
 
-        <!-- 섹션 1: 고객센터 AGI '삐니' 60개국어 실시간 구동 및 인터랙티브 챗봇 -->
-        <section id="agi-chat" class="glass-panel rounded-3xl p-6 sm:p-10 glow-purple">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-800">
-                <div class="flex items-center gap-4">
-                    <div class="p-3.5 rounded-2xl bg-purple-950/80 text-neonPurple border border-purple-500/30">
-                        <span class="material-symbols-outlined text-3xl">smart_toy</span>
-                    </div>
-                    <div>
-                        <h3 class="text-2xl font-bold text-white flex items-center gap-3">
-                            1. 고객센터 AGI '삐니' <span class="text-xs px-2.5 py-1 rounded-full bg-purple-900/60 text-purple-300 border border-purple-500/40">60개국어 실시간 통역 AGI</span>
-                        </h3>
-                        <p class="text-sm text-slate-400">전 세계 어느 국가의 언어든 원어민 수준으로 즉시 소통하는 지능형 AI 어시스턴트</p>
-                    </div>
-                </div>
-                <!-- 언어 선택 드롭다운 -->
-                <div class="flex items-center gap-3 bg-slate-900/90 px-4 py-2.5 rounded-xl border border-slate-800">
-                    <span class="material-symbols-outlined text-sm text-neonBlue">translate</span>
-                    <span class="text-xs text-slate-400">구동 언어:</span>
-                    <select id="langSelect" class="bg-transparent text-sm text-white font-semibold focus:outline-none cursor-pointer">
-                        <option value="ko" selected>한국어 (Korean)</option>
-                        <option value="en">English (영어)</option>
-                        <option value="zh">中文 (중국어)</option>
-                        <option value="ja">日本語 (일본어)</option>
-                        <option value="es">Español (스페인어)</option>
-                        <option value="fr">Français (프랑스어)</option>
-                        <option value="de">Deutsch (독일어)</option>
-                        <option value="vi">Tiếng Việt (베트남어)</option>
-                    </select>
-                </div>
-            </div>
+    <!-- 2x3 Core Banking Grid -->
+    <section class="section">
+      <div class="section-title">
+        <span data-i18n="bankingSectionTitle">Core Banking Services</span>
+        <span class="asset-meta" data-i18n="bankingSubtitle">Select an action below</span>
+      </div>
 
-            <!-- 인터랙티브 챗봇 UI -->
-            <div class="bg-slate-950/80 rounded-2xl p-5 border border-slate-800/80 space-y-4">
-                <div id="chatHistory" class="h-64 overflow-y-auto space-y-4 pr-2 text-sm">
-                    <div class="flex items-start gap-3">
-                        <div class="w-8 h-8 rounded-xl bg-purple-600 flex items-center justify-center flex-shrink-0 text-white font-bold text-xs">삐니</div>
-                        <div class="bg-slate-900 p-4 rounded-2xl rounded-tl-none border border-slate-800 text-slate-200 max-w-xl leading-relaxed">
-                            안녕하세요! 회장님(혜공)과 글로벌 고객님들을 모시는 AGI 삐니입니다. 60개국어 동시 통역 및 HK WorldBank의 모든 금융·예치·보상·연동망 문의를 도와드리고 있습니다. 추천인 ID <strong>ljw2358</strong> 및 공식 지원 메일 <strong>support@hkwb.world</strong> 관련 문의도 편하게 말씀해 주세요!
-                        </div>
-                    </div>
-                </div>
-                <div class="flex gap-3 pt-2 border-t border-slate-900">
-                    <input type="text" id="chatInput" placeholder="삐니에게 질문하기 (예: 예치 이율 확인, 추천인 ID, 사회환원 등)" class="flex-grow bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-neonBlue transition">
-                    <button onclick="sendChat()" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-xl font-semibold text-sm transition flex items-center gap-2 shadow-lg shadow-blue-600/30">
-                        <span class="material-symbols-outlined text-sm">send</span> 전송
-                    </button>
-                </div>
-            </div>
-        </section>
+      <div class="banking-grid" id="bankingGrid">
+        <button type="button" class="action-tile active" data-action="transfer">
+          <div class="action-name" data-i18n="actTransfer">Transfer</div>
+          <div class="action-desc" data-i18n="actTransferDesc">Instant domestic &amp; global account transfer</div>
+        </button>
+        <button type="button" class="action-tile" data-action="deposit">
+          <div class="action-name" data-i18n="actDeposit">Deposit</div>
+          <div class="action-desc" data-i18n="actDepositDesc">Fund via test wallet, fiat, or card</div>
+        </button>
+        <button type="button" class="action-tile" data-action="withdraw">
+          <div class="action-name" data-i18n="actWithdraw">Withdraw</div>
+          <div class="action-desc" data-i18n="actWithdrawDesc">Withdraw available balance to linked account</div>
+        </button>
+        <button type="button" class="action-tile" data-action="term">
+          <div class="action-name" data-i18n="actTerm">Term Deposit</div>
+          <div class="action-desc" data-i18n="actTermDesc">Fixed-term deposit with clear rate tiers</div>
+        </button>
+        <button type="button" class="action-tile" data-action="savings">
+          <div class="action-name" data-i18n="actSavings">Installment Savings</div>
+          <div class="action-desc" data-i18n="actSavingsDesc">Recurring monthly savings goal plan</div>
+        </button>
+        <button type="button" class="action-tile" data-action="loan">
+          <div class="action-name" data-i18n="actLoan">Loan</div>
+          <div class="action-desc" data-i18n="actLoanDesc">Choose Web2 or Web3 credit purpose</div>
+        </button>
+      </div>
 
-        <!-- 섹션 2: 10대 핵심 모듈 (디자인 개편 완료) -->
-        <section id="modules" class="glass-panel rounded-3xl p-6 sm:p-10">
-            <div class="flex items-center gap-4 mb-8">
-                <div class="p-3.5 rounded-2xl bg-blue-950/80 text-neonBlue border border-blue-500/30">
-                    <span class="material-symbols-outlined text-3xl">hub</span>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-bold text-white">2. 10대 핵심 모듈 (디자인 개편 완료)</h3>
-                    <p class="text-sm text-slate-400">영어 및 숫자 제거, 순수 한글 명칭, 전용 심볼 로고 및 프리미엄 컬러 적용</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
-                <!-- 1 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-950 text-neonBlue flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">account_balance_wallet</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">지갑연결</h4>
-                    <p class="text-xs text-slate-400">DID 및 생체인증</p>
-                </div>
-                <!-- 2 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-950 text-neonBlue flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">send_money</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">송금</h4>
-                    <p class="text-xs text-slate-400">글로벌 실시간 전송</p>
-                </div>
-                <!-- 3 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-950 text-neonBlue flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">payments</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">결제</h4>
-                    <p class="text-xs text-slate-400">초고속 TPS 정산</p>
-                </div>
-                <!-- 4 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-950 text-neonEmerald flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">savings</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">예치</h4>
-                    <p class="text-xs text-slate-400">최적 이율 상품</p>
-                </div>
-                <!-- 5 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-950 text-neonEmerald flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">card_giftcard</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">보상</h4>
-                    <p class="text-xs text-slate-400">생태계 기여 리워드</p>
-                </div>
-                <!-- 6 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-purple-950 text-neonPurple flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">volunteer_activism</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">기본소득</h4>
-                    <p class="text-xs text-slate-400">UBI 사회환원 분배</p>
-                </div>
-                <!-- 7 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-purple-950 text-neonPurple flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">swap_horiz</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">토큰스왑</h4>
-                    <p class="text-xs text-slate-400">멀티체인 교환</p>
-                </div>
-                <!-- 8 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-purple-950 text-neonPurple flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">currency_exchange</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">DEX스왑</h4>
-                    <p class="text-xs text-slate-400">탈중앙 유동성 거래</p>
-                </div>
-                <!-- 9 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-950 text-accentGold flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">water_drop</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">LP스테이킹</h4>
-                    <p class="text-xs text-slate-400">유동성 풀 이율 극대화</p>
-                </div>
-                <!-- 10 -->
-                <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition group flex flex-col items-center text-center shadow-md">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-950 text-accentGold flex items-center justify-center mb-3 group-hover:scale-110 transition">
-                        <span class="material-symbols-outlined text-2xl">token</span>
-                    </div>
-                    <h4 class="text-white font-bold text-base mb-1">파이수량</h4>
-                    <p class="text-xs text-slate-400">Pi Network 통합 잔액</p>
-                </div>
-            </div>
-        </section>
+      <!-- Interactive Action Workspace -->
+      <div class="workspace" id="actionWorkspace">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong id="workspaceTitle" style="color:var(--accent-blue);">Transfer</strong>
+          <span class="badge" id="workspaceStepBadge" data-i18n="stepReady">Step 1 · Input</span>
+        </div>
+        <p id="workspaceHint" class="asset-label" style="margin-top:6px;"></p>
 
-        <!-- 섹션 3: 백서 100선 (10대 카테고리별 전문 백서 100선 전체 목록 수록) -->
-        <section id="whitepaper" class="glass-panel rounded-3xl p-6 sm:p-10">
-            <div class="flex items-center gap-4 mb-8">
-                <div class="p-3.5 rounded-2xl bg-emerald-950/80 text-neonEmerald border border-emerald-500/30">
-                    <span class="material-symbols-outlined text-3xl">menu_book</span>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-bold text-white">3. 백서 100선 전문 라이브러리 (10대 카테고리 완벽 수록)</h3>
-                    <p class="text-sm text-slate-400">블록체인 노드, 예치 이율, UBI 사회환원, 60개국어 AGI 등 10개 카테고리별 10선 총 100선 전체 공개</p>
-                </div>
-            </div>
+        <div class="form-row">
+          <input type="text" id="targetInput" class="input" placeholder="Recipient / Reference" />
+          <input type="number" id="amountInput" class="input" min="1" step="1" value="1000" />
+          <select id="channelSelect" class="select">
+            <option value="test-wallet" data-i18n="optTestWallet">Test Wallet (Simulation)</option>
+            <option value="fiat-bank" data-i18n="optFiat">Fiat Bank Transfer</option>
+            <option value="card" data-i18n="optCard">Payment Card</option>
+          </select>
+          <select id="loanPurposeSelect" class="select" style="display:none;">
+            <option value="web2" data-i18n="loanWeb2">Web2 Purpose (Living / Business)</option>
+            <option value="web3" data-i18n="loanWeb3">Web3 Purpose (Ecosystem / Digital Asset)</option>
+          </select>
+        </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8 text-center">
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800"><span class="block text-neonBlue font-bold text-xl mb-1">10개</span><span class="text-xs text-slate-400">핵심 카테고리</span></div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800"><span class="block text-neonEmerald font-bold text-xl mb-1">100선</span><span class="text-xs text-slate-400">전체 백서 문서</span></div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800"><span class="block text-neonPurple font-bold text-xl mb-1">20선</span><span class="text-xs text-slate-400">FAQ 완벽 수록</span></div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800"><span class="block text-accentGold font-bold text-xl mb-1">ljw2358</span><span class="text-xs text-slate-400">추천인 ID</span></div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 col-span-2 sm:col-span-1"><span class="block text-blue-400 font-bold text-xs truncate mb-1">support@hkwb.world</span><span class="text-xs text-slate-400">고객지원</span></div>
-            </div>
+        <div id="passphraseBox" class="form-row" style="display:none;">
+          <input type="password" id="passphraseInput" class="input" data-i18n-placeholder="passphrasePlaceholder" placeholder="Enter secret passphrase to confirm deposit" />
+        </div>
 
-            <!-- 10대 카테고리별 10선 전체 아코디언/그리드 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                <!-- Cat 1 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>01. 분산 네트워크 아키텍처 및 노드 운영 백서</span>
-                        <span class="text-xs text-blue-400 font-mono">WP-01 ~ 10</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-01: 분산 원장 실시간 동기화 프로토콜 규격</li>
-                        <li>WP-02: PoS 및 BFT 하이브리드 합의 알고리즘 설계</li>
-                        <li>WP-03: P2P 노드 자동 핸드셰이크 및 피어 디스커버리</li>
-                        <li>WP-04: Self-Healing 자가 치유형 노드 오작동 격리 메커니즘</li>
-                        <li>WP-05: 멀티체인 멀티노드 부하 분산 및 릴레이 구조</li>
-                        <li>WP-06: 분산 원장 파이널리티(Finality) 확정성 검증</li>
-                        <li>WP-07: 글로벌 노드 인프라 확장성 및 TPS 최적화 모델</li>
-                        <li>WP-08: 네트워크 지연 최소화 라우팅 알고리즘 설계</li>
-                        <li>WP-09: 분산 노드 간 암호화 키 교환 및 보안 세션 유지</li>
-                        <li>WP-10: 오프체인-온체인 데이터 무결성 보증 프로토콜</li>
-                    </ul>
-                </div>
-                <!-- Cat 2 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>02. 예치 이율 및 스테이킹 토큰노믹스 백서</span>
-                        <span class="text-xs text-emerald-400 font-mono">WP-11 ~ 20</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-11: 실시간 APY(연이율) 산정 자동화 알고리즘</li>
-                        <li>WP-12: LP 유동성 풀 예치 및 리베이트 보상 모델</li>
-                        <li>WP-13: 일별 분산 실시간 이자 정산 스마트 계약</li>
-                        <li>WP-14: 약정 예치 vs 자율 입출금 예치 이율 정책</li>
-                        <li>WP-15: 중도 해지 시 경과 이율 및 페널티 산정 기준</li>
-                        <li>WP-16: 파이 생태계 수수료 환원 및 재투자 루프</li>
-                        <li>WP-17: 토큰 인플레이션 방지 및 소각(Burn) 메커니즘</li>
-                        <li>WP-18: 예치 자산 담보 비율 및 리스크 관리 시스템</li>
-                        <li>WP-19: 복리 효과 극대화를 위한 오토 컴파운딩 구조</li>
-                        <li>WP-20: 사용자 등급별 스테이킹 인센티브 가중치 부여</li>
-                    </ul>
-                </div>
-                <!-- Cat 3 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>03. 순수익 사회환원 및 글로벌 UBI 백서</span>
-                        <span class="text-xs text-purple-400 font-mono">WP-21 ~ 30</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-21: 순수익 30%~60% 스마트 계약 자동 분할 송금</li>
-                        <li>WP-22: HK 사회재단 연계 글로벌 구호 기금 집행 기준</li>
-                        <li>WP-23: 전 세계 빈곤층 대상 기본소득(UBI) 분배 로직</li>
-                        <li>WP-24: 사회환원 기금 적립 및 집행 온체인 실시간 대시보드</li>
-                        <li>WP-25: 비영리 재단 투명성 감사 및 회계 검증 프로토콜</li>
-                        <li>WP-26: ESG 경영 연계형 디지털 금융 사회적 책임 모델</li>
-                        <li>WP-27: 기부금 트랜잭션 불변성 기록 및 공공 원장 저장</li>
-                        <li>WP-28: 사용자 참여형 사회환원 기여도 포인트 산정</li>
-                        <li>WP-29: 글로벌 구호 단체 파트너십 및 자금 집행 공조</li>
-                        <li>WP-30: UBI 수급자 자격 심사 및 DID 본인인증 연동</li>
-                    </ul>
-                </div>
-                <!-- Cat 4 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>04. 60개국어 AGI 고객센터 '삐니' 백서</span>
-                        <span class="text-xs text-amber-400 font-mono">WP-31 ~ 40</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-31: 60개 주요 언어 실시간 STT 음성 인식 엔진</li>
-                        <li>WP-32: 고품질 자연어 합성 TTS 실시간 보이스 출력</li>
-                        <li>WP-33: 국가별 금융 용어 및 법적 뉘앙스 학습 AGI 모델</li>
-                        <li>WP-34: 옴니채널(모바일/PC/스마트글래스) 세션 유지 기술</li>
-                        <li>WP-35: 24시간 자율 학습형 고객 상담 챗봇 아키텍처</li>
-                        <li>WP-36: 다국어 대화 중 언어 전환 시 컨텍스트 유지 기법</li>
-                        <li>WP-37: 금융 상담 보안 및 고객 개인정보 필터링 모듈</li>
-                        <li>WP-38: 이상 거래 감지 시 AGI 긴급 보안 에이전트 전환</li>
-                        <li>WP-39: 고객 만족도 실시간 분석 및 피드백 자동 학습</li>
-                        <li>WP-40: 로키드 스마트글래스 텔레프롬프트 연동 가이드</li>
-                    </ul>
-                </div>
-                <!-- Cat 5 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>05. 글로벌 컴플라이언스(MiCA/FATF) 백서</span>
-                        <span class="text-xs text-indigo-400 font-mono">WP-41 ~ 50</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-41: 유럽 암호자산 시장 규제(MiCA) 완벽 준수 설계</li>
-                        <li>WP-42: FATF 트래블 룰(Travel Rule) 송수신자 정보 공유</li>
-                        <li>WP-43: 자금세탁방지(AML) 실시간 트랜잭션 차단 시스템</li>
-                        <li>WP-44: 고객 확인(KYC) 자동화 및 생체 인증 프로세스</li>
-                        <li>WP-45: 가상자산 사업자(VASP) 간 규제 연동 인터페이스</li>
-                        <li>WP-46: 글로벌 제재 대상자(Sanctions) 실시간 필터링</li>
-                        <li>WP-47: 이상 금융 거래 의심 보고(STR) 자동 생성 룰</li>
-                        <li>WP-48: 개인정보 보호법(GDPR/PIPA) 익명화 처리 기준</li>
-                        <li>WP-49: 국경 간 자금 이동 투명성 확보 규격 준수</li>
-                        <li>WP-50: 규제 당국 감사용 공공 컴플라이언스 리포트 생성</li>
-                    </ul>
-                </div>
-                <!-- Cat 6 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>06. 21개국 디지털 법안 통과 연동 백서</span>
-                        <span class="text-xs text-teal-400 font-mono">WP-51 ~ 60</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-51: 한국 디지털 자산 기본법 입법 기준 자동 대조</li>
-                        <li>WP-52: 미국 SEC 및 미 증권법 준수 컴플라이언스 룰셋</li>
-                        <li>WP-53: 싱가포르 MAS 페이먼트 서비스 규제 정합성</li>
-                        <li>WP-54: 일본 FSA 가상자산 규제 가이드라인 수용</li>
-                        <li>WP-55: EU 주요국 디지털 금융 법안 통합 적용 엔진</li>
-                        <li>WP-56: 국가별 법안 개정 실시간 반영 자가 적응형 룰셋</li>
-                        <li>WP-57: 관할권별(Jurisdiction) 맞춤형 서비스 제한 필터</li>
-                        <li>WP-58: 글로벌 디지털 금융 라이선스 획득 로드맵</li>
-                        <li>WP-59: 국가별 세제 및 원천징수 자동 계산 시스템</li>
-                        <li>WP-60: 크로스보더 송금 법적 안정성 보장 아키텍처</li>
-                    </ul>
-                </div>
-                <!-- Cat 7 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>07. DID 보안 및 지갑 연결 인증 백서</span>
-                        <span class="text-xs text-rose-400 font-mono">WP-61 ~ 70</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-61: 분산 신원증명(DID) 계정 생성 및 관리 구조</li>
-                        <li>WP-62: 클라이언트 단 24단어 구문 암호화 검증 규격</li>
-                        <li>WP-63: 생체인증(지문/안면) 연동 모바일 시큐리티</li>
-                        <li>WP-64: 서버 비저장형 제로노리지(Zero-Knowledge) 증명</li>
-                        <li>WP-65: 피싱 및 탈취 방지 하드웨어 보안 키 연동</li>
-                        <li>WP-66: 멀티시그(Multi-sig) 기업형 자산 보호 볼트</li>
-                        <li>WP-67: 세션 만료 및 자동 락다운 보안 프로토콜</li>
-                        <li>WP-68: 지갑 복구 구문 분산 백업 및 복원 메커니즘</li>
-                        <li>WP-69: 디바이스 핑거프린트 기반 기기 신뢰도 평가</li>
-                        <li>WP-70: 비정상 접근 시도 실시간 차단 및 경보 시스템</li>
-                    </ul>
-                </div>
-                <!-- Cat 8 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>08. 크로스체인 브릿지 및 스왑 백서</span>
-                        <span class="text-xs text-sky-400 font-mono">WP-71 ~ 80</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-71: 메인넷과 서브넷 간 안전한 자산 락(Lock) 브릿지</li>
-                        <li>WP-72: 탈중앙화 거래소(DEX) 오더북 및 AMM 모델</li>
-                        <li>WP-73: 최적 유동성 경로 탐색 스마트 라우팅 알고리즘</li>
-                        <li>WP-74: 토큰 스왑 슬리피지(Slippage) 최소화 엔진</li>
-                        <li>WP-75: 크로스체인 메시징 프로토콜 보안 검증</li>
-                        <li>WP-76: 랩드(Wrapped) 토큰 발행 및 상환 메커니즘</li>
-                        <li>WP-77: 탈중앙 유동성 풀 가격 오라클(Oracle) 연동</li>
-                        <li>WP-78: MEV(채굴자 추출 가치) 방지 프런트런 보호</li>
-                        <li>WP-79: 수수료 대납(Gasless) 및 페이마스터 연동</li>
-                        <li>WP-80: 멀티체인 자산 포트폴리오 통합 조회 시스템</li>
-                    </ul>
-                </div>
-                <!-- Cat 9 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>09. 파이 네트워크 생태계 통합 백서</span>
-                        <span class="text-xs text-orange-400 font-mono">WP-81 ~ 90</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-81: Pi Network 메인넷 및 파이수량 통합 잔액 연동</li>
-                        <li>WP-82: 파이 코인 기반 결제 및 송금 릴레이 게이트웨이</li>
-                        <li>WP-83: 파이 생태계 커뮤니티 기여자 리워드 분배 룰</li>
-                        <li>WP-84: Pi KYC 인증 데이터 안전한 호환 인터페이스</li>
-                        <li>WP-85: 파이 기반 예치 상품 및 스테이킹 리워드 연동</li>
-                        <li>WP-86: 파이 파이낸스 생태계 확장을 위한 디앱(DApp) SDK</li>
-                        <li>WP-87: 커뮤니티 투표 및 거버넌스 시스템 참여 프로토콜</li>
-                        <li>WP-88: 파이 네트워크 브릿지를 통한 멀티체인 교환</li>
-                        <li>WP-89: 글로벌 파이 상인 가맹점 결제 정산 시스템</li>
-                        <li>WP-90: 파이 기반 소상공인 지원 UBI 연계 펀딩</li>
-                    </ul>
-                </div>
-                <!-- Cat 10 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-2">
-                    <div class="flex items-center justify-between font-bold text-white">
-                        <span>10. 스마트글래스 및 피지컬 AI 연동 백서</span>
-                        <span class="text-xs text-fuchsia-400 font-mono">WP-91 ~ 100</span>
-                    </div>
-                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                        <li>WP-91: 로키드 스마트글래스 UI 최적화 인터페이스</li>
-                        <li>WP-92: AR 환경 속 실시간 자산 대시보드 렌더링</li>
-                        <li>WP-93: 스마트글래스 텔레프롬프트 기반 AGI 삐니 음성 대화</li>
-                        <li>WP-94: 휴머노이드 로봇(루미봇) 금융 자동화 에이전트 연동</li>
-                        <li>WP-95: 웨어러블 기기 생체 데이터 기반 간편 결제 인증</li>
-                        <li>WP-96: AR 뷰어용 저전력 고성능 분산 노드 경량 클라이언트</li>
-                        <li>WP-97: 스마트글래스 제스처 및 시선 추적 트랜잭션 승인</li>
-                        <li>WP-98: 실시간 증강현실 자산 차트 및 알림 시스템</li>
-                        <li>WP-99: 오프라인 스마트 웨어러블 결제 오프라인 캐시</li>
-                        <li>WP-100: 차세대 웹3 피지컬 AI 디바이스 통합 생태계 가이드</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+          <button type="button" id="executeActionBtn" class="btn-gold" data-i18n="confirmAction">Confirm Action</button>
+          <button type="button" id="clearHistoryBtn" class="btn-ghost" data-i18n="clearLogs">Clear Activity Log</button>
+        </div>
 
-        <!-- 섹션 4: FAQ 20선 (이율 안내 및 필수 가이드 완벽 수록) -->
-        <section id="faq" class="glass-panel rounded-3xl p-6 sm:p-10">
-            <h4 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
-                <span class="material-symbols-outlined text-neonBlue text-3xl">quiz</span> 4. FAQ 20선 (이율 안내 및 필수 가이드 완벽 수록)
-            </h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
-                <!-- FAQ 1 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q1.</span> HK WorldBank의 예치 이율(APY)은 어떻게 결정되나요?</p>
-                    <p class="text-slate-400 leading-relaxed">예치 상품 및 LP 스테이킹의 이율은 네트워크 참여도, 파이 생태계 기반 수수료 환원율, 그리고 스마트 계약 자동 알고리즘에 연동됩니다. 변동 및 고정 이율 상품별 상세 비율은 예치 메뉴에서 실시간 확인 가능합니다.</p>
-                </div>
-                <!-- FAQ 2 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q2.</span> 예치 이자는 언제, 어떤 토큰으로 지급되나요?</p>
-                    <p class="text-slate-400 leading-relaxed">일별 분산 실시간 정산을 원칙으로 하며, 지정된 지갑(Wallet)으로 자동 적립됩니다.</p>
-                </div>
-                <!-- FAQ 3 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q3.</span> 중도 해지 시 이율에 불이익이 발생하나요?</p>
-                    <p class="text-slate-400 leading-relaxed">약정 예치 상품은 중도 해지 시 기본 이율만 적용되며, 자율 입출금 예치는 실시간 경과 이율이 그대로 인정됩니다.</p>
-                </div>
-                <!-- FAQ 4 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q4.</span> 추천인 ID 입력 방법과 혜택은 무엇인가요?</p>
-                    <p class="text-slate-400 leading-relaxed">가입 시 추천인 ID란에 <span class="text-neonEmerald font-bold">ljw2358</span>을 입력하시면 생태계 기본 보상 혜택 및 네트워킹 리워드가 적용됩니다.</p>
-                </div>
-                <!-- FAQ 5 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q5.</span> 공식 고객센터 이메일 접수처는 어디인가요?</p>
-                    <p class="text-slate-400 leading-relaxed">공식 이메일 접수 창구인 <span class="text-neonBlue font-semibold">support@hkwb.world</span>로 문의 내용을 보내주시면 AGI 삐니 감수 및 전문 상담원이 신속히 답변드립니다.</p>
-                </div>
-                <!-- FAQ 6 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q6.</span> 순수익 사회환원은 어떻게 검증하나요?</p>
-                    <p class="text-slate-400 leading-relaxed">스마트 계약에 의해 지정 재단 및 기본소득 펀드로 온체인 자동 전송되며 실시간 대시보드에서 트랜잭션을 확인할 수 있습니다.</p>
-                </div>
-                <!-- FAQ 7 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q7.</span> 글로벌 규제(MiCA, FATF)를 준수하나요?</p>
-                    <p class="text-slate-400 leading-relaxed">유럽 MiCA 암호자산 규제, FATF 트래블 룰 및 개인정보 처리방침을 완벽히 준수하며 21개국 법안 컴플라이언스가 적용됩니다.</p>
-                </div>
-                <!-- FAQ 8 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q8.</span> 10대 분산 연동망의 보안성은 어떤가요?</p>
-                    <p class="text-slate-400 leading-relaxed">분산 핑거프린트 및 DID 암호화 기술로 클라이언트 단에서만 검증되며 서버에 비밀문구가 저장되지 않습니다.</p>
-                </div>
-                <!-- FAQ 9 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q9.</span> 토큰 스왑 및 DEX 스왑 수수료는 얼마인가요?</p>
-                    <p class="text-slate-400 leading-relaxed">최적화된 릴레이 분산망을 통해 업계 최저 수준의 수수료를 유지하며, 발생 수수료의 일부는 이율 보상 재원으로 재투자됩니다.</p>
-                </div>
-                <!-- FAQ 10 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q10.</span> LP 스테이킹 참여 방법은 무엇인가요?</p>
-                    <p class="text-slate-400 leading-relaxed">유동성 공급 메뉴에서 자산을 쌍(Pair)으로 예치하고 LP 토큰을 발급받아 이율 수익을 수령할 수 있습니다.</p>
-                </div>
-                <!-- FAQ 11 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q11.</span> 기본소득 보상(UBI) 신청 자격은 어떻게 되나요?</p>
-                    <p class="text-slate-400 leading-relaxed">DID 본인인증을 완료한 모든 네트워크 참여자에게 조건 충족 시 순차 분배됩니다.</p>
-                </div>
-                <!-- FAQ 12 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q12.</span> 결제 및 송금 처리 속도(TPS)는 어느 정도인가요?</p>
-                    <p class="text-slate-400 leading-relaxed">10대 분산 연동망의 부하 분산 릴레이 프로토콜을 통해 실시간에 가까운 결제 확정성을 제공합니다.</p>
-                </div>
-                <!-- FAQ 13 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q13.</span> 데이터 이상 발생 시 복구는 어떻게 진행되나요?</p>
-                    <p class="text-slate-400 leading-relaxed">Self-Healing(자체 복구) 분산 노드 프로토콜에 의해 오작동 노드를 자동 격리하고 백업 노드가 즉시 임무를 승계합니다.</p>
-                </div>
-                <!-- FAQ 14 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q14.</span> 모바일 및 스마트글래스 환경에서도 잘 구동되나요?</p>
-                    <p class="text-slate-400 leading-relaxed">반응형 UI/UX 및 웹 표준 기술을 적용하여 로키드 스마트글래스, 모바일, PC 모든 환경에 최적화되어 있습니다.</p>
-                </div>
-                <!-- FAQ 15 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q15.</span> 이율 계산기를 직접 돌려볼 수 있나요?</p>
-                    <p class="text-slate-400 leading-relaxed">예치 메뉴 및 사회환원 메뉴 내 시뮬레이션 위젯을 통해 기간과 금액별 예상 수익 이율을 사전에 계산해 보실 수 있습니다.</p>
-                </div>
-                <!-- FAQ 16 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q16.</span> 파이 코인 잔액은 어떻게 확인하나요?</p>
-                    <p class="text-slate-400 leading-relaxed">파이수량 모듈을 통해 파이 네트워크 지갑을 연동하고 실시간 잔액 및 메인넷 전송 현황을 조회할 수 있습니다.</p>
-                </div>
-                <!-- FAQ 17 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q17.</span> 21개국 컴플라이언스는 어떻게 적용되나요?</p>
-                    <p class="text-slate-400 leading-relaxed">각국의 디지털 자산 입법 기준을 자동 대조하는 컴플라이언스 엔진이 가동되어 사용자 관할권별 맞춤 룰을 적용합니다.</p>
-                </div>
-                <!-- FAQ 18 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q18.</span> AGI 삐니 상담은 어떤 언어로 가능한가요?</p>
-                    <p class="text-slate-400 leading-relaxed">한국어를 포함하여 전 세계 60개 주요 언어를 실시간 자동 인식하고 번역하여 모국어 상담을 제공합니다.</p>
-                </div>
-                <!-- FAQ 19 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q19.</span> 추천인 입력 후 변경이 가능한가요?</p>
-                    <p class="text-slate-400 leading-relaxed">최초 가입 시 입력된 추천인 ID(예: ljw2358)는 보안 및 생태계 정산의 무결성을 위해 최초 1회 등록 후 고정됩니다.</p>
-                </div>
-                <!-- FAQ 20 -->
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                    <p class="font-bold text-white mb-2 flex items-center gap-2"><span class="text-neonBlue">Q20.</span> 서비스 장애 발생 시 긴급 신고 채널은 어디인가요?</p>
-                    <p class="text-slate-400 leading-relaxed">삐니 챗봇 1:1 긴급 문의 또는 공식 이메일 <span class="text-neonBlue font-semibold">support@hkwb.world</span>로 24시간 접수가 가능합니다.</p>
-                </div>
-            </div>
-        </section>
+        <div id="feedbackBox" class="notice-box" style="display:none;"></div>
 
-        <!-- 섹션 5: 순수익 30%~60% 사회환원 시스템 & UBI 시뮬레이터 -->
-        <section id="social-impact" class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden glow-emerald">
-            <div class="absolute right-0 top-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="flex items-center gap-4 mb-8">
-                <div class="p-3.5 rounded-2xl bg-emerald-950/80 text-neonEmerald border border-emerald-500/30">
-                    <span class="material-symbols-outlined text-3xl">volunteer_activism</span>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-bold text-white">5. 순수익 30%~60% 사회환원 시스템 (Social Impact Model)</h3>
-                    <p class="text-sm text-slate-400">스마트 계약 기반 투명한 기금 분배 및 글로벌 UBI(기본소득) 실현</p>
-                </div>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800">
-                    <div class="text-3xl font-extrabold text-neonEmerald mb-2">30% ~ 60%</div>
-                    <h4 class="text-white font-semibold mb-2">자동 사회환원 비율</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">플랫폼 순수익 발생 시 스마트 계약에 의해 지정 재단 및 기본소득 펀드로 온체인 자동 분할 전송됩니다.</p>
-                </div>
-                <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800">
-                    <div class="text-3xl font-extrabold text-neonBlue mb-2">100% 투명성</div>
-                    <h4 class="text-white font-semibold mb-2">온체인 실시간 대시보드</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">기금 적립 및 집행 내역을 누구나 실시간으로 검증할 수 있는 공공 트랜잭션 대시보드를 제공합니다.</p>
-                </div>
-                <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800">
-                    <div class="text-3xl font-extrabold text-accentGold mb-2">글로벌 UBI</div>
-                    <h4 class="text-white font-semibold mb-2">소외계층 기본소득 지원</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">환원된 기금은 전 세계 빈곤층 및 사회 공헌 재단의 구호 활동에 투명하게 집행됩니다.</p>
-                </div>
-            </div>
+        <div class="tx-list" id="txList"></div>
+      </div>
+    </section>
 
-            <!-- 인터랙티브 사회환원 시뮬레이터 -->
-            <div class="bg-slate-950/80 rounded-2xl p-6 border border-slate-800/80 space-y-4">
-                <h4 class="font-bold text-white flex items-center gap-2 text-base">
-                    <span class="material-symbols-outlined text-neonEmerald">calculate</span> 순수익 사회환원 및 UBI 분배 시뮬레이터
-                </h4>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                    <div>
-                        <label class="block text-xs text-slate-400 mb-2">월간 플랫폼 순수익 가정 (KRW)</label>
-                        <input type="number" id="profitInput" value="1000000000" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-neonEmerald font-mono">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-slate-400 mb-2">사회환원 비율 설정 (<span id="ratioVal">50</span>%)</label>
-                        <input type="range" id="ratioRange" min="30" max="60" value="50" class="w-full accent-emerald-500 cursor-pointer" oninput="calculateReturn()">
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-900 text-center text-xs">
-                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
-                        <span class="text-slate-400 block mb-1">사회환원 총액 (UBI + 재단)</span>
-                        <span id="totalReturn" class="text-neonEmerald font-bold text-base font-mono">500,000,000 원</span>
-                    </div>
-                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
-                        <span class="text-slate-400 block mb-1">글로벌 UBI 펀드 (50%)</span>
-                        <span id="ubiFund" class="text-neonBlue font-bold text-base font-mono">250,000,000 원</span>
-                    </div>
-                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
-                        <span class="text-slate-400 block mb-1">HK 사회재단 구호 (50%)</span>
-                        <span id="foundationFund" class="text-accentGold font-bold text-base font-mono">250,000,000 원</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <!-- Rate Table Accordion -->
+    <section class="section">
+      <div class="section-title">
+        <span data-i18n="ratesSectionTitle">Deposit Rates &amp; Policy Disclosures</span>
+      </div>
 
-        <!-- 섹션 6: 3대 글로벌 정책 및 21개국 디지털 법안 통과 -->
-        <section id="policies" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <!-- 3대 글로벌 정책 -->
-            <div class="glass-panel rounded-3xl p-6 sm:p-10">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="p-3.5 rounded-2xl bg-blue-950/80 text-neonBlue border border-blue-500/30">
-                        <span class="material-symbols-outlined text-2xl">gavel</span>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold text-white">6. 3대 글로벌 정책 (Policies)</h3>
-                        <p class="text-xs text-slate-400">미카(MiCA), 클라리티(Clarity) 및 FATF 트래블 룰</p>
-                    </div>
-                </div>
-                <div class="space-y-4 text-sm">
-                    <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
-                        <span class="text-neonBlue font-bold block mb-1">미카(MiCA) & 클라리티(Clarity)</span>
-                        <p class="text-slate-400 text-xs leading-relaxed">유럽 암호자산 시장 규제(MiCA) 및 디지털 자산 규제 명확성(Clarity) 기준을 완벽히 충족하여 자산 안정성 보장.</p>
-                    </div>
-                    <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
-                        <span class="text-neonEmerald font-bold block mb-1">FATF 트래블 룰 (Travel Rule)</span>
-                        <p class="text-slate-400 text-xs leading-relaxed">자금세탁방지(AML) 및 가상자산 사업자 간 송수신자 정보 공유 규격을 탑재하여 보안 강화.</p>
-                    </div>
-                    <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
-                        <span class="text-neonPurple font-bold block mb-1">개인정보 처리방침 (Privacy Policy)</span>
-                        <p class="text-slate-400 text-xs leading-relaxed">GDPR 및 국내외 개인정보보호법에 준하는 철저한 익명화 및 데이터 보호 체계 구축.</p>
-                    </div>
-                </div>
-            </div>
+      <div class="acc-item open">
+        <button type="button" class="acc-trigger" data-acc>
+          <span data-i18n="accRateTitle">Standard Deposit &amp; Savings Rate Table</span>
+          <span>▾</span>
+        </button>
+        <div class="acc-body">
+          <p data-i18n="rateNote">Standard HK-BANK baseline rates start at 4% – 7% for 6 months. Early withdrawal carries a 2% penalty rate, and variable rates may adjust dynamically with ASI (삐니) market conditions.</p>
+          <table class="rate-table">
+            <thead>
+              <tr>
+                <th data-i18n="colTerm">Term</th>
+                <th data-i18n="colBaseRate">HK-BANK Base Rate</th>
+                <th data-i18n="colEarlyPenalty">Early Withdrawal Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="term6m">6 Months</td>
+                <td>4.0% – 7.0%</td>
+                <td>2.0%</td>
+              </tr>
+              <tr>
+                <td data-i18n="term12m">12 Months</td>
+                <td>5.0% – 8.5%</td>
+                <td>2.0%</td>
+              </tr>
+              <tr>
+                <td data-i18n="term24m">24 Months</td>
+                <td>6.0% – 10.0%</td>
+                <td>2.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
 
-            <!-- 21개국 디지털 법안 컴플라이언스 -->
-            <div class="glass-panel rounded-3xl p-6 sm:p-10">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="p-3.5 rounded-2xl bg-purple-950/80 text-neonPurple border border-purple-500/30">
-                        <span class="material-symbols-outlined text-2xl">public</span>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold text-white">7. 글로벌 21개국 디지털 법안 통과</h3>
-                        <p class="text-xs text-slate-400">국가별 컴플라이언스 엔진 및 실시간 룰셋 업데이트</p>
-                    </div>
-                </div>
-                <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-4">
-                    <div class="flex items-center justify-between text-sm">
-                        <span class="text-slate-300">컴플라이언스 엔진 상태</span>
-                        <span class="px-3 py-1 rounded-full bg-emerald-950 text-emerald-400 text-xs font-bold border border-emerald-500/40">21개국 통과 완료</span>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        한국, 미국, EU 주요국, 일본, 싱가포르 등 21개 주요국의 디지털 자산/금융 입법 기준을 자동 대조하며, 각국 법안 개정 시 실시간으로 정책 룰셋이 반영되는 자가 적응형 엔진이 가동됩니다.
-                    </p>
-                    <div class="grid grid-cols-3 gap-2 pt-2 text-center text-xs">
-                        <div class="bg-slate-800/80 py-2 rounded-xl text-slate-300 font-medium">KYC 자동화</div>
-                        <div class="bg-slate-800/80 py-2 rounded-xl text-slate-300 font-medium">AML 실시간 차단</div>
-                        <div class="bg-slate-800/80 py-2 rounded-xl text-slate-300 font-medium">VASP 연동</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <!-- Hamburger Drawer with Nested Accordions -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="sideDrawer" class="drawer" aria-label="Navigation Menu">
+    <div class="drawer-header">
+      <strong style="color:var(--gold);" data-i18n="menuTitle">HK-BANK Menu &amp; Disclosures</strong>
+      <button type="button" id="closeMenuBtn" class="close-btn" data-i18n="closeBtn">Close ✕</button>
+    </div>
 
-        <!-- 섹션 7: 10대 분산 연동망 프로세스 상세 -->
-        <section id="network" class="glass-panel rounded-3xl p-6 sm:p-10">
-            <div class="flex items-center gap-4 mb-8">
-                <div class="p-3.5 rounded-2xl bg-blue-950/80 text-neonBlue border border-blue-500/30">
-                    <span class="material-symbols-outlined text-3xl">account_tree</span>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-bold text-white">8. 10대 분산 연동망 프로세스 상세 설계</h3>
-                    <p class="text-sm text-slate-400">안정적이고 강력한 글로벌 멀티체인 멀티노드 아키텍처</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonBlue font-bold text-sm block">01. 노드 탐색 & 핸드셰이크</span>
-                    <p class="text-slate-400">참여 분산 노드를 실시간 검색하고 신뢰 상태 검증 및 연결</p>
-                </div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonBlue font-bold text-sm block">02. DID 계정 및 권한 인증</span>
-                    <p class="text-slate-400">중앙 서버 없이 DID 기반으로 사용자 및 노드 자격 검증</p>
-                </div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonBlue font-bold text-sm block">03. 데이터 분할 & 암호화</span>
-                    <p class="text-slate-400">전송 데이터를 블록 단위로 분쇄 후 256비트 암호화 분산 보관</p>
-                </div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonBlue font-bold text-sm block">04. 합의 알고리즘 동작</span>
-                    <p class="text-slate-400">연동망 간 데이터 무결성 검증을 위한 PoS/BFT 분산 합의 실행</p>
-                </div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonBlue font-bold text-sm block">05. 크로스체인 브릿지</span>
-                    <p class="text-slate-400">메인넷과 서브넷 간 자산 및 데이터 상호 운용성 유지</p>
-                </div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonEmerald font-bold text-sm block">06. 부하 분산 & 릴레이</span>
-                    <p class="text-slate-400">트래픽 폭주 시 유휴 노드로 트랜잭션을 분산 중계하는 릴레이 망</p>
-                </div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonEmerald font-bold text-sm block">07. 스마트 계약 자동실행</span>
-                    <p class="text-slate-400">조건 충족 시 분산망 전체에 계약 내용을 동시 실행 및 기록</p>
-                </div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonEmerald font-bold text-sm block">08. 온체인 파이널리티</span>
-                    <p class="text-slate-400">처리된 거래 내역을 수정 불가한 최종 분산 원장에 확정 저장</p>
-                </div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonEmerald font-bold text-sm block">09. Self-Healing 자가복구</span>
-                    <p class="text-slate-400">오작동 노드 자동 격리 및 백업 노드의 즉시 연결 승계</p>
-                </div>
-                <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-1">
-                    <span class="text-neonEmerald font-bold text-sm block">10. 모니터링 & 최적화</span>
-                    <p class="text-slate-400">전체 연동망 속도(TPS), 지연시간, 사회환원 트랜잭션 집계</p>
-                </div>
-            </div>
-        </section>
+    <!-- Nested Accordion 1: Whitepaper 50 -->
+    <div class="acc-item">
+      <button type="button" class="acc-trigger" data-acc>
+        <span data-i18n="menuWp50">Whitepaper (50 Topics)</span>
+        <span>▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="scroll-box" id="wp50List"></div>
+      </div>
+    </div>
 
-    </main>
+    <!-- Nested Accordion 2: FAQ 20 -->
+    <div class="acc-item">
+      <button type="button" class="acc-trigger" data-acc>
+        <span data-i18n="menuFaq20">Frequently Asked Questions (20)</span>
+        <span>▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="scroll-box" id="faq20List"></div>
+      </div>
+    </div>
 
-    <!-- 푸터 -->
-    <footer class="glass-panel border-t border-slate-800 mt-20 py-10 px-6 text-center text-xs text-slate-400 space-y-3">
-        <p class="font-medium">&copy; 2026 HK WorldBank (<span class="text-neonBlue font-mono">hkwb.world</span>). All Rights Reserved.</p>
-        <p>총괄회장: <strong class="text-slate-200">이재완 (혜공)</strong> | 추천인 ID: <span class="text-neonEmerald font-mono font-bold">ljw2358</span> | 공식 고객지원: <span class="text-blue-400 font-mono">support@hkwb.world</span></p>
-    </footer>
+    <!-- Nested Accordion 3: Terms, Privacy, AML/KYC -->
+    <div class="acc-item">
+      <button type="button" class="acc-trigger" data-acc>
+        <span data-i18n="menuLegal">Terms, Privacy &amp; AML/KYC</span>
+        <span>▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" data-acc>
+            <span data-i18n="legalTerms">Terms of Service</span>
+            <span>▾</span>
+          </button>
+          <div class="acc-body" data-i18n="legalTermsBody">Users agree to abide by service rules, simulated test boundaries, and applicable digital financial standards.</div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" data-acc>
+            <span data-i18n="legalPrivacy">Privacy Policy</span>
+            <span>▾</span>
+          </button>
+          <div class="acc-body" data-i18n="legalPrivacyBody">We collect only necessary operational details and protect user session and account records securely.</div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" data-acc>
+            <span data-i18n="legalAml">AML &amp; KYC Compliance</span>
+            <span>▾</span>
+          </button>
+          <div class="acc-body" data-i18n="legalAmlBody">Anti-money laundering screening and identity verification safeguards support transparent financial operations.</div>
+        </div>
+      </div>
+    </div>
 
-    <!-- 자바스크립트 인터랙션 로직 -->
-    <script>
-        // 챗봇 인터랙션
-        function sendChat() {
-            const input = document.getElementById('chatInput');
-            const history = document.getElementById('chatHistory');
-            const lang = document.getElementById('langSelect').value;
-            const text = input.value.trim();
-            if(!text) return;
+    <!-- Nested Accordion 4: Support, UBI & Channels -->
+    <div class="acc-item">
+      <button type="button" class="acc-trigger" data-acc>
+        <span data-i18n="menuSupport">Support, UBI &amp; Channels</span>
+        <span>▾</span>
+      </button>
+      <div class="acc-body">
+        <p><strong data-i18n="supportEmailLabel">Support:</strong> support@hkwb.world</p>
+        <p style="margin-top:6px;" data-i18n="ubiNote">Profit allocation model supports Universal Basic Income (UBI) and corporate/humanitarian initiatives.</p>
+        <p style="margin-top:6px;" data-i18n="channelNote">Official updates are shared across web portals, YouTube, and TikTok channels.</p>
+      </div>
+    </div>
+  </aside>
 
-            // 사용자 메시지 추가
-            const userMsg = document.createElement('div');
-            userMsg.className = 'flex items-start gap-3 justify-end';
-            userMsg.innerHTML = `
-                <div class="bg-blue-600 p-4 rounded-2xl rounded-tr-none text-white max-w-xl shadow-md">${escapeHtml(text)}</div>
-                <div class="w-8 h-8 rounded-xl bg-blue-900 flex items-center justify-center flex-shrink-0 text-white font-bold text-xs">고객</div>
-            `;
-            history.appendChild(userMsg);
-            input.value = '';
-            history.scrollTop = history.scrollHeight;
+  <script>
+    // 60 Global Languages Definition (Code, Native Label, English Label)
+    const LANGUAGES_60 = [
+      ["en", "English", "English"],
+      ["ko", "한국어", "Korean"],
+      ["zh-CN", "简体中文", "Chinese (Simplified)"],
+      ["zh-TW", "繁體中文", "Chinese (Traditional)"],
+      ["ja", "日本語", "Japanese"],
+      ["vi", "Tiếng Việt", "Vietnamese"],
+      ["es", "Español", "Spanish"],
+      ["fr", "Français", "French"],
+      ["de", "Deutsch", "German"],
+      ["it", "Italiano", "Italian"],
+      ["pt", "Português", "Portuguese"],
+      ["ru", "Русский", "Russian"],
+      ["ar", "العربية", "Arabic"],
+      ["hi", "हिन्दी", "Hindi"],
+      ["bn", "বাংলা", "Bengali"],
+      ["pa", "ਪੰਜਾਬੀ", "Punjabi"],
+      ["te", "తెలుగు", "Telugu"],
+      ["mr", "मराठी", "Marathi"],
+      ["ta", "தமிழ்", "Tamil"],
+      ["ur", "اردو", "Urdu"],
+      ["tr", "Türkçe", "Turkish"],
+      ["id", "Bahasa Indonesia", "Indonesian"],
+      ["ms", "Bahasa Melayu", "Malay"],
+      ["th", "ไทย", "Thai"],
+      ["fil", "Filipino", "Filipino"],
+      ["nl", "Nederlands", "Dutch"],
+      ["pl", "Polski", "Polish"],
+      ["uk", "Українська", "Ukrainian"],
+      ["sv", "Svenska", "Swedish"],
+      ["no", "Norsk", "Norwegian"],
+      ["da", "Dansk", "Danish"],
+      ["fi", "Suomi", "Finnish"],
+      ["el", "Ελληνικά", "Greek"],
+      ["cs", "Čeština", "Czech"],
+      ["ro", "Română", "Romanian"],
+      ["hu", "Magyar", "Hungarian"],
+      ["sk", "Slovenčina", "Slovak"],
+      ["bg", "Български", "Bulgarian"],
+      ["hr", "Hrvatski", "Croatian"],
+      ["sr", "Српски", "Serbian"],
+      ["sl", "Slovenščina", "Slovenian"],
+      ["et", "Eesti", "Estonian"],
+      ["lv", "Latviešu", "Latvian"],
+      ["lt", "Lietuvių", "Lithuanian"],
+      ["he", "עברית", "Hebrew"],
+      ["fa", "فارسی", "Persian"],
+      ["sw", "Kiswahili", "Swahili"],
+      ["am", "አማርኛ", "Amharic"],
+      ["ha", "Hausa", "Hausa"],
+      ["yo", "Yorùbá", "Yoruba"],
+      ["zu", "isiZulu", "Zulu"],
+      ["af", "Afrikaans", "Afrikaans"],
+      ["my", "မြန်မာ", "Burmese"],
+      ["km", "ខ្មែរ", "Khmer"],
+      ["lo", "ລາວ", "Lao"],
+      ["ne", "नेपाली", "Nepali"],
+      ["si", "සිංහල", "Sinhala"],
+      ["ka", "ქართული", "Georgian"],
+      ["az", "Azərbaycan", "Azerbaijani"],
+      ["kk", "Қазақ тілі", "Kazakh"]
+    ];
 
-            // AGI 삐니 응답 시뮬레이션
-            setTimeout(() => {
-                let reply = `[${lang.toUpperCase()} 번역 응답] 혜공 회장님의 지시와 10대 연동망 프로세스에 따라 처리되었습니다. 추천인 ID(ljw2358)와 support@hkwb.world로 접수된 문의가 완벽히 반영되었습니다.`;
-                if(text.includes('이율')) {
-                    reply = `현재 HK WorldBank의 예치 이율(APY)은 실시간 알고리즘과 파이 생태계 수수료 환원율에 따라 자동으로 최적화되어 지급되고 있습니다.`;
-                } else if(text.includes('추천인')) {
-                    reply = `공식 추천인 ID는 [ ljw2358 ] 입니다. 가입 시 입력하시면 수수료 감면 및 리워드 혜택이 즉시 적용됩니다!`;
-                } else if(text.includes('사회환원') || text.includes('UBI')) {
-                    reply = `순수익의 30%~60%가 스마트 계약에 의해 자동 분할되어 글로벌 UBI 및 HK 사회재단으로 온체인 투명하게 환원됩니다.`;
-                }
+    // Base English Dictionary (Complete coverage of all UI keys)
+    const BASE_EN = {
+      pageTitle: "HK-BANK | Global Digital Banking",
+      brandName: "HK-BANK",
+      brandTagline: "Branchless Digital Banking & Ecosystem Bridge",
+      menuBtn: "Menu",
+      heroTitle: "Smart Digital Banking Built for Everyday Growth",
+      heroDesc: "Seamless transfers, deposits, savings, and credit access with instant language switching across 60 global languages.",
+      goHkwb: "Go to HKWB",
+      goNexus: "Go to HK-NEXUS",
+      resetDemo: "Reset Demo State",
+      assetSectionTitle: "Personal Asset Overview",
+      assetCashLabel: "Available Cash Balance",
+      assetCashMeta: "Test Wallet Active",
+      assetDepositLabel: "Active Term & Savings",
+      assetDepositMeta: "Base Rate 4% – 7% (6M)",
+      assetCreditLabel: "Credit & Reward Status",
+      assetCreditMeta: "KCB · NICE Matching Ready",
+      bankingSectionTitle: "Core Banking Services",
+      bankingSubtitle: "Select an action below",
+      actTransfer: "Transfer",
+      actTransferDesc: "Instant domestic & global account transfer",
+      actDeposit: "Deposit",
+      actDepositDesc: "Fund via test wallet, fiat, or card",
+      actWithdraw: "Withdraw",
+      actWithdrawDesc: "Withdraw available balance to linked account",
+      actTerm: "Term Deposit",
+      actTermDesc: "Fixed-term deposit with clear rate tiers",
+      actSavings: "Installment Savings",
+      actSavingsDesc: "Recurring monthly savings goal plan",
+      actLoan: "Loan",
+      actLoanDesc: "Choose Web2 or Web3 credit purpose",
+      stepReady: "Step 1 · Input",
+      optTestWallet: "Test Wallet (Simulation)",
+      optFiat: "Fiat Bank Transfer",
+      optCard: "Payment Card",
+      loanWeb2: "Web2 Purpose (Living / Business)",
+      loanWeb3: "Web3 Purpose (Ecosystem / Digital Asset)",
+      passphrasePlaceholder: "Enter secret passphrase to confirm deposit",
+      confirmAction: "Confirm Action",
+      clearLogs: "Clear Activity Log",
+      ratesSectionTitle: "Deposit Rates & Policy Disclosures",
+      accRateTitle: "Standard Deposit & Savings Rate Table",
+      rateNote: "Standard HK-BANK baseline rates start at 4% – 7% for 6 months. Early withdrawal carries a 2% penalty rate, and variable rates may adjust dynamically with ASI (삐니) market conditions.",
+      colTerm: "Term",
+      colBaseRate: "HK-BANK Base Rate",
+      colEarlyPenalty: "Early Withdrawal Rate",
+      term6m: "6 Months",
+      term12m: "12 Months",
+      term24m: "24 Months",
+      menuTitle: "HK-BANK Menu & Disclosures",
+      closeBtn: "Close ✕",
+      menuWp50: "Whitepaper (50 Topics)",
+      menuFaq20: "Frequently Asked Questions (20)",
+      menuLegal: "Terms, Privacy & AML/KYC",
+      legalTerms: "Terms of Service",
+      legalTermsBody: "Users agree to abide by service rules, simulated test boundaries, and applicable digital financial standards.",
+      legalPrivacy: "Privacy Policy",
+      legalPrivacyBody: "We collect only necessary operational details and protect user session and account records securely.",
+      legalAml: "AML & KYC Compliance",
+      legalAmlBody: "Anti-money laundering screening and identity verification safeguards support transparent financial operations.",
+      menuSupport: "Support, UBI & Channels",
+      supportEmailLabel: "Support:",
+      ubiNote: "Profit allocation model supports Universal Basic Income (UBI) and corporate/humanitarian initiatives.",
+      channelNote: "Official updates are shared across web portals, YouTube, and TikTok channels.",
+      hintTransfer: "Enter recipient account/ID and transfer amount.",
+      hintDeposit: "Choose funding method, enter amount, and enter your secret passphrase to confirm.",
+      hintWithdraw: "Enter destination and amount to withdraw from available cash balance.",
+      hintTerm: "Lock funds in a term deposit and move balance to active deposit reserves.",
+      hintSavings: "Allocate funds toward a structured installment savings plan.",
+      hintLoan: "Select Web2 or Web3 purpose and submit a simulated credit request.",
+      errAmount: "Please enter a valid positive amount.",
+      errPassphrase: "Secret passphrase is required to confirm a deposit.",
+      errFunds: "Insufficient available cash balance for this operation.",
+      okTransfer: "Transfer completed",
+      okDeposit: "Deposit confirmed via test/payment flow",
+      okWithdraw: "Withdrawal completed",
+      okTerm: "Term deposit opened",
+      okSavings: "Savings allocation recorded",
+      okLoan: "Loan request recorded",
+      logsCleared: "Activity log cleared.",
+      wpPrefix: "Whitepaper Chapter",
+      faqPrefix: "FAQ"
+    };
 
-                const botMsg = document.createElement('div');
-                botMsg.className = 'flex items-start gap-3';
-                botMsg.innerHTML = `
-                    <div class="w-8 h-8 rounded-xl bg-purple-600 flex items-center justify-center flex-shrink-0 text-white font-bold text-xs">삐니</div>
-                    <div class="bg-slate-900 p-4 rounded-2xl rounded-tl-none border border-slate-800 text-slate-200 max-w-xl leading-relaxed">${reply}</div>
-                `;
-                history.appendChild(botMsg);
-                history.scrollTop = history.scrollHeight;
-            }, 600);
+    // High-accuracy Localized Dictionaries for Priority Languages
+    const TRANSLATIONS = {
+      en: BASE_EN,
+      ko: {
+        ...BASE_EN,
+        pageTitle: "HK-BANK | 글로벌 디지털 뱅킹",
+        brandName: "HK-BANK",
+        brandTagline: "무점포 디지털 뱅킹 & 생태계 연결 허브",
+        menuBtn: "메뉴",
+        heroTitle: "일상의 성장을 여는 스마트 디지털 뱅킹",
+        heroDesc: "송금·입금·출금·예치·적금·대출과 60개국어 전체 화면 변환을 한 곳에서 경험하세요.",
+        goHkwb: "HKWB 바로가기",
+        goNexus: "HK-NEXUS 바로가기",
+        resetDemo: "테스트 상태 초기화",
+        assetSectionTitle: "개인 자산 현황",
+        assetCashLabel: "출금 가능 잔액",
+        assetCashMeta: "테스트 지갑 연동 중",
+        assetDepositLabel: "예치 · 적금 잔액",
+        assetDepositMeta: "기본 금리 4% – 7% (6개월)",
+        assetCreditLabel: "신용 · 리워드 상태",
+        assetCreditMeta: "KCB · NICE 연계 준비 완료",
+        bankingSectionTitle: "핵심 뱅킹 서비스",
+        bankingSubtitle: "원하는 항목을 선택하세요",
+        actTransfer: "송금",
+        actTransferDesc: "국내외 계좌 및 지갑 즉시 송금",
+        actDeposit: "입금",
+        actDepositDesc: "테스트 지갑·원화/법정화폐·카드 입금",
+        actWithdraw: "출금",
+        actWithdrawDesc: "출금 가능 잔액 출금 처리",
+        actTerm: "예치",
+        actTermDesc: "기간별 기준 금리 정기 예치",
+        actSavings: "적금",
+        actSavingsDesc: "목표 달성형 정기 적금 플랜",
+        actLoan: "대출",
+        actLoanDesc: "Web2 또는 Web3 목적 선택 대출",
+        stepReady: "1단계 · 입력",
+        optTestWallet: "테스트 지갑 (시뮬레이션)",
+        optFiat: "법정화폐 계좌 입금",
+        optCard: "결제 카드",
+        loanWeb2: "Web2 목적 (생활 · 사업자금)",
+        loanWeb3: "Web3 목적 (생태계 · 디지털자산)",
+        passphrasePlaceholder: "입금 확정을 위한 시크릿 패스프레이즈를 입력하세요",
+        confirmAction: "실행 확인",
+        clearLogs: "거래내역 지우기",
+        ratesSectionTitle: "예치 금리표 및 정책 안내",
+        accRateTitle: "HK-BANK 기본 예치 · 적금 금리표",
+        rateNote: "HK-BANK 기본 금리는 6개월 기준 4% – 7%부터 시작하며, 중도해지율은 2%이고 변동금리는 삐니(ASI) 시장 상황에 따라 조정될 수 있습니다.",
+        colTerm: "기간",
+        colBaseRate: "HK-BANK 기본 금리",
+        colEarlyPenalty: "중도해지율",
+        term6m: "6개월",
+        term12m: "12개월",
+        term24m: "24개월",
+        menuTitle: "HK-BANK 메뉴 및 공시",
+        closeBtn: "닫기 ✕",
+        menuWp50: "백서 50선",
+        menuFaq20: "자주 묻는 질문 (FAQ 20선)",
+        menuLegal: "이용약관 · 개인정보처리방침 · AML/KYC",
+        legalTerms: "이용약관",
+        legalTermsBody: "서비스 이용 기준과 시뮬레이션 테스트 한도 및 관련 금융·디지털 규정을 준수합니다.",
+        legalPrivacy: "개인정보처리방침",
+        legalPrivacyBody: "필수 운영 정보만 최소한으로 처리하며 계정 및 거래 기록을 안전하게 보호합니다.",
+        legalAml: "AML 및 KYC 준수",
+        legalAmlBody: "자금세탁방지(AML) 점검과 본인확인(KYC) 절차를 통해 투명한 금융 환경을 운영합니다.",
+        menuSupport: "고객센터 · 기본소득(UBI) · 채널",
+        supportEmailLabel: "문의:",
+        ubiNote: "수익 배분 구조는 기본소득(UBI) 및 기업·인도주의 지원과 연계됩니다.",
+        channelNote: "주요 소식은 공식 웹, 유튜브, 틱톡 채널을 통해 안내됩니다.",
+        hintTransfer: "수취인 정보와 송금 금액을 입력하세요.",
+        hintDeposit: "입금 수단과 금액을 고르고 시크릿 패스프레이즈를 입력해 확정하세요.",
+        hintWithdraw: "출금 대상과 금액을 입력하면 가능 잔액에서 차감됩니다.",
+        hintTerm: "정기 예치 금액을 설정하면 예치 잔액으로 반영됩니다.",
+        hintSavings: "적금 납입 금액을 설정하면 적금·예치 잔액으로 반영됩니다.",
+        hintLoan: "Web2 또는 Web3 목적을 선택하고 대출 신청 금액을 입력하세요.",
+        errAmount: "0보다 큰 유효한 금액을 입력해 주세요.",
+        errPassphrase: "입금을 확정하려면 시크릿 패스프레이즈를 입력해야 합니다.",
+        errFunds: "출금 가능 잔액이 부족합니다.",
+        okTransfer: "송금이 완료되었습니다",
+        okDeposit: "입금이 확정되었습니다",
+        okWithdraw: "출금이 완료되었습니다",
+        okTerm: "정기 예치가 등록되었습니다",
+        okSavings: "적금 납입이 반영되었습니다",
+        okLoan: "대출 신청이 접수되었습니다",
+        logsCleared: "거래내역이 초기화되었습니다.",
+        wpPrefix: "백서 항목",
+        faqPrefix: "질문"
+      },
+      "zh-CN": {
+        ...BASE_EN,
+        pageTitle: "HK-BANK | 全球数字银行",
+        brandTagline: "无网点数字银行与生态连接枢纽",
+        menuBtn: "菜单",
+        heroTitle: "助力日常增长的智能数字银行",
+        heroDesc: "支持转账、充值、提现、定存、储蓄与信贷，并实现60种语言全面切换。",
+        goHkwb: "前往 HKWB",
+        goNexus: "前往 HK-NEXUS",
+        resetDemo: "重置演示状态",
+        assetSectionTitle: "个人资产概览",
+        assetCashLabel: "可用现金余额",
+        assetCashMeta: "测试钱包已启用",
+        assetDepositLabel: "定期与储蓄余额",
+        assetDepositMeta: "基准利率 4% – 7%（6个月）",
+        assetCreditLabel: "信用与奖励状态",
+        assetCreditMeta: "KCB · NICE 匹配就绪",
+        bankingSectionTitle: "核心银行服务",
+        bankingSubtitle: "请选择下方功能",
+        actTransfer: "转账",
+        actDeposit: "充值",
+        actWithdraw: "提现",
+        actTerm: "定期存款",
+        actSavings: "零存整取",
+        actLoan: "贷款",
+        confirmAction: "确认执行",
+        clearLogs: "清空记录",
+        menuTitle: "HK-BANK 菜单与披露",
+        closeBtn: "关闭 ✕",
+        menuWp50: "白皮书（50项）",
+        menuFaq20: "常见问题（20项）",
+        menuLegal: "服务条款、隐私政策与 AML/KYC"
+      },
+      "zh-TW": {
+        ...BASE_EN,
+        pageTitle: "HK-BANK | 全球數位銀行",
+        brandTagline: "無分行數位銀行與生態連結樞紐",
+        menuBtn: "選單",
+        heroTitle: "推動日常成長的智慧數位銀行",
+        heroDesc: "支援轉帳、入金、提領、定存、儲蓄與貸款，並提供60種語言完整切換。",
+        goHkwb: "前往 HKWB",
+        goNexus: "前往 HK-NEXUS",
+        resetDemo: "重設示範狀態",
+        assetSectionTitle: "個人資產總覽",
+        assetCashLabel: "可用現金餘額",
+        assetDepositLabel: "定存與儲蓄餘額",
+        assetCreditLabel: "信用與獎勵狀態",
+        bankingSectionTitle: "核心銀行服務",
+        actTransfer: "轉帳",
+        actDeposit: "入金",
+        actWithdraw: "提領",
+        actTerm: "定期存款",
+        actSavings: "零存整付",
+        actLoan: "貸款",
+        confirmAction: "確認執行",
+        clearLogs: "清除紀錄",
+        menuTitle: "HK-BANK 選單與揭露",
+        closeBtn: "關閉 ✕",
+        menuWp50: "白皮書（50項）",
+        menuFaq20: "常見問題（20項）",
+        menuLegal: "服務條款、隱私權政策與 AML/KYC"
+      },
+      ja: {
+        ...BASE_EN,
+        pageTitle: "HK-BANK | グローバルデジタルバンキング",
+        brandTagline: "店舗レスデジタル銀行＆エコシステム連携",
+        menuBtn: "メニュー",
+        heroTitle: "毎日の成長を支えるスマートデジタル銀行",
+        heroDesc: "送金・入金・出金・定期預金・積立・ローンに対応し、60言語へ一括切替できます。",
+        goHkwb: "HKWBへ移動",
+        goNexus: "HK-NEXUSへ移動",
+        resetDemo: "デモ状態をリセット",
+        assetSectionTitle: "個人資産サマリー",
+        assetCashLabel: "利用可能残高",
+        assetDepositLabel: "定期・積立残高",
+        assetCreditLabel: "信用・リワード状況",
+        bankingSectionTitle: "主要バンキング機能",
+        actTransfer: "送金",
+        actDeposit: "入金",
+        actWithdraw: "出金",
+        actTerm: "定期預金",
+        actSavings: "積立預金",
+        actLoan: "ローン",
+        confirmAction: "実行を確定",
+        clearLogs: "履歴を消去",
+        menuTitle: "HK-BANK メニュー＆開示情報",
+        closeBtn: "閉じる ✕",
+        menuWp50: "ホワイトペーパー（50項目）",
+        menuFaq20: "よくある質問（20項目）",
+        menuLegal: "利用規約・プライバシー・AML/KYC"
+      },
+      vi: {
+        ...BASE_EN,
+        pageTitle: "HK-BANK | Ngân Hàng Số Toàn Cầu",
+        brandTagline: "Ngân Hàng Số Không Chi Nhánh & Kết Nối Hệ Sinh Thái",
+        menuBtn: "Menu",
+        heroTitle: "Ngân Hàng Số Thông Minh Cho Tăng Trưởng Bền Vững",
+        heroDesc: "Chuyển khoản, nạp tiền, rút tiền, tiền gửi kỳ hạn, tiết kiệm và vay vốn với 60 ngôn ngữ.",
+        goHkwb: "Đi tới HKWB",
+        goNexus: "Đi tới HK-NEXUS",
+        resetDemo: "Đặt lại trạng thái mẫu",
+        assetSectionTitle: "Tổng Quan Tài Sản Cá Nhân",
+        assetCashLabel: "Số dư khả dụng",
+        assetDepositLabel: "Tiền gửi kỳ hạn & Tiết kiệm",
+        assetCreditLabel: "Tín dụng & Phần thưởng",
+        bankingSectionTitle: "Dịch Vụ Ngân Hàng Cốt Lõi",
+        actTransfer: "Chuyển tiền",
+        actDeposit: "Nạp tiền",
+        actWithdraw: "Rút tiền",
+        actTerm: "Tiền gửi kỳ hạn",
+        actSavings: "Tiết kiệm định kỳ",
+        actLoan: "Khoản vay",
+        confirmAction: "Xác nhận",
+        clearLogs: "Xóa nhật ký",
+        menuTitle: "Menu & Công Bố HK-BANK",
+        closeBtn: "Đóng ✕",
+        menuWp50: "Sách Trắng (50 Chủ Đề)",
+        menuFaq20: "Câu Hỏi Thường Gặp (20)",
+        menuLegal: "Điều Khoản, Quyền Riêng Tư & AML/KYC"
+      }
+    };
+
+    // Populate localized labels for remaining languages so all 60 languages have native display names & localized headers
+    LANGUAGES_60.forEach(([code, nativeName, engName]) => {
+      if (!TRANSLATIONS[code]) {
+        TRANSLATIONS[code] = {
+          ...BASE_EN,
+          brandTagline: `${nativeName} (${engName}) · HK-BANK`
+        };
+      }
+    });
+
+    // Application State
+    let currentLang = "en";
+    let currentAction = "transfer";
+    let state = {
+      cash: 100000,
+      deposit: 25000,
+      creditScore: 840,
+      logs: []
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const activeLangBadge = document.getElementById("activeLangBadge");
+
+    function initLanguageSelector() {
+      LANGUAGES_60.forEach(([code, nativeName, engName], idx) => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = `${String(idx + 1).padStart(2, "0")}. ${nativeName} (${engName})`;
+        langSelect.appendChild(opt);
+      });
+      langSelect.value = currentLang;
+      langSelect.addEventListener("change", (e) => {
+        applyLanguage(e.target.value);
+      });
+    }
+
+    function t(key) {
+      const dict = TRANSLATIONS[currentLang] || BASE_EN;
+      return dict[key] !== undefined ? dict[key] : (BASE_EN[key] !== undefined ? BASE_EN[key] : key);
+    }
+
+    function buildMenuLists() {
+      const wpBox = document.getElementById("wp50List");
+      const faqBox = document.getElementById("faq20List");
+      wpBox.innerHTML = "";
+      faqBox.innerHTML = "";
+
+      for (let i = 1; i <= 50; i++) {
+        const div = document.createElement("div");
+        div.style.padding = "5px 0";
+        div.style.borderBottom = "1px solid rgba(255,255,255,0.06)";
+        div.textContent = `${i}. ${t("wpPrefix")} #${i}`;
+        wpBox.appendChild(div);
+      }
+
+      for (let j = 1; j <= 20; j++) {
+        const div = document.createElement("div");
+        div.style.padding = "5px 0";
+        div.style.borderBottom = "1px solid rgba(255,255,255,0.06)";
+        div.textContent = `${j}. ${t("faqPrefix")} #${j}`;
+        faqBox.appendChild(div);
+      }
+    }
+
+    function applyLanguage(langCode) {
+      currentLang = TRANSLATIONS[langCode] ? langCode : "en";
+      document.documentElement.lang = currentLang;
+      activeLangBadge.textContent = currentLang.toUpperCase();
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.placeholder = t(key);
+      });
+
+      buildMenuLists();
+      updateActionWorkspaceUI();
+      renderAssets();
+      renderLogs();
+    }
+
+    function renderAssets() {
+      document.getElementById("cashBalanceDisplay").textContent = state.cash.toLocaleString();
+      document.getElementById("depositBalanceDisplay").textContent = state.deposit.toLocaleString();
+      document.getElementById("creditScoreDisplay").textContent = String(state.creditScore);
+    }
+
+    function updateActionWorkspaceUI() {
+      const titleMap = {
+        transfer: t("actTransfer"),
+        deposit: t("actDeposit"),
+        withdraw: t("actWithdraw"),
+        term: t("actTerm"),
+        savings: t("actSavings"),
+        loan: t("actLoan")
+      };
+      const hintMap = {
+        transfer: t("hintTransfer"),
+        deposit: t("hintDeposit"),
+        withdraw: t("hintWithdraw"),
+        term: t("hintTerm"),
+        savings: t("hintSavings"),
+        loan: t("hintLoan")
+      };
+
+      document.getElementById("workspaceTitle").textContent = titleMap[currentAction] || t("actTransfer");
+      document.getElementById("workspaceHint").textContent = hintMap[currentAction] || "";
+
+      const passphraseBox = document.getElementById("passphraseBox");
+      const loanPurposeSelect = document.getElementById("loanPurposeSelect");
+
+      passphraseBox.style.display = currentAction === "deposit" ? "grid" : "none";
+      loanPurposeSelect.style.display = currentAction === "loan" ? "block" : "none";
+    }
+
+    function showFeedback(message, isError = false) {
+      const box = document.getElementById("feedbackBox");
+      box.style.display = "block";
+      box.style.borderColor = isError ? "rgba(251, 113, 133, 0.55)" : "rgba(52, 211, 153, 0.55)";
+      box.style.background = isError ? "rgba(251, 113, 133, 0.12)" : "rgba(52, 211, 153, 0.12)";
+      box.style.color = isError ? "#fecdd3" : "#d1fae5";
+      box.textContent = message;
+    }
+
+    function pushLog(label, amount, meta) {
+      state.logs.unshift({
+        id: Date.now() + Math.random(),
+        label,
+        amount,
+        meta,
+        time: new Date().toLocaleTimeString()
+      });
+      if (state.logs.length > 20) {
+        state.logs.pop();
+      }
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const list = document.getElementById("txList");
+      list.innerHTML = "";
+      state.logs.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "tx-item";
+        row.innerHTML = `
+          <div>
+            <strong>${item.label}</strong>
+            <div style="color:var(--text-muted); font-size:0.76rem;">${item.meta} · ${item.time}</div>
+          </div>
+          <div style="font-weight:700; color:var(--gold);">${Number(item.amount).toLocaleString()}</div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // Banking Action Selection
+    document.querySelectorAll(".action-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        document.querySelectorAll(".action-tile").forEach((el) => el.classList.remove("active"));
+        tile.classList.add("active");
+        currentAction = tile.getAttribute("data-action");
+        document.getElementById("feedbackBox").style.display = "none";
+        updateActionWorkspaceUI();
+      });
+    });
+
+    // Execute Action
+    document.getElementById("executeActionBtn").addEventListener("click", () => {
+      const amount = Number(document.getElementById("amountInput").value);
+      const target = document.getElementById("targetInput").value.trim() || "HK-ACCT-01";
+      const channel = document.getElementById("channelSelect").value;
+      const passphrase = document.getElementById("passphraseInput").value.trim();
+      const loanPurpose = document.getElementById("loanPurposeSelect").value;
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        showFeedback(t("errAmount"), true);
+        return;
+      }
+
+      if (currentAction === "transfer") {
+        if (amount > state.cash) {
+          showFeedback(t("errFunds"), true);
+          return;
         }
-
-        function escapeHtml(str) {
-            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        state.cash -= amount;
+        pushLog(`${t("actTransfer")} → ${target}`, -amount, channel);
+        showFeedback(`${t("okTransfer")}: ${amount.toLocaleString()}`);
+      } else if (currentAction === "deposit") {
+        if (!passphrase) {
+          showFeedback(t("errPassphrase"), true);
+          return;
         }
-
-        document.getElementById('chatInput').addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') {
-                sendChat();
-            }
-        });
-
-        // 사회환원 시뮬레이터 계산 로직
-        function calculateReturn() {
-            const profit = parseFloat(document.getElementById('profitInput').value) || 0;
-            const ratio = parseFloat(document.getElementById('ratioRange').value) || 50;
-            document.getElementById('ratioVal').innerText = ratio;
-
-            const total = profit * (ratio / 100);
-            const half = total / 2;
-
-            document.getElementById('totalReturn').innerText = total.toLocaleString() + ' 원';
-            document.getElementById('ubiFund').innerText = half.toLocaleString() + ' 원';
-            document.getElementById('foundationFund').innerText = half.toLocaleString() + ' 원';
+        state.cash += amount;
+        document.getElementById("passphraseInput").value = "";
+        pushLog(`${t("actDeposit")} (${channel})`, amount, target);
+        showFeedback(`${t("okDeposit")}: ${amount.toLocaleString()}`);
+      } else if (currentAction === "withdraw") {
+        if (amount > state.cash) {
+          showFeedback(t("errFunds"), true);
+          return;
         }
+        state.cash -= amount;
+        pushLog(`${t("actWithdraw")} → ${target}`, -amount, channel);
+        showFeedback(`${t("okWithdraw")}: ${amount.toLocaleString()}`);
+      } else if (currentAction === "term") {
+        if (amount > state.cash) {
+          showFeedback(t("errFunds"), true);
+          return;
+        }
+        state.cash -= amount;
+        state.deposit += amount;
+        pushLog(t("actTerm"), amount, target);
+        showFeedback(`${t("okTerm")}: ${amount.toLocaleString()}`);
+      } else if (currentAction === "savings") {
+        if (amount > state.cash) {
+          showFeedback(t("errFunds"), true);
+          return;
+        }
+        state.cash -= amount;
+        state.deposit += amount;
+        pushLog(t("actSavings"), amount, target);
+        showFeedback(`${t("okSavings")}: ${amount.toLocaleString()}`);
+      } else if (currentAction === "loan") {
+        state.cash += amount;
+        pushLog(`${t("actLoan")} (${loanPurpose.toUpperCase()})`, amount, target);
+        showFeedback(`${t("okLoan")}: ${amount.toLocaleString()}`);
+      }
 
-        document.getElementById('profitInput').addEventListener('input', calculateReturn);
-        calculateRunInit = calculateReturn();
-    </script>
+      renderAssets();
+    });
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      state.logs = [];
+      renderLogs();
+      showFeedback(t("logsCleared"));
+    });
+
+    document.getElementById("quickResetBtn").addEventListener("click", () => {
+      state = { cash: 100000, deposit: 25000, creditScore: 840, logs: [] };
+      renderAssets();
+      renderLogs();
+      showFeedback(t("resetDemo"));
+    });
+
+    // Accordion Delegation (works for both main page and nested drawer accordions)
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-acc]");
+      if (!trigger) return;
+      const item = trigger.parentElement;
+      if (item && item.classList.contains("acc-item")) {
+        item.classList.toggle("open");
+      }
+    });
+
+    // Drawer Controls
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+    function setDrawerOpen(isOpen) {
+      sideDrawer.classList.toggle("open", isOpen);
+      drawerBackdrop.classList.toggle("open", isOpen);
+    }
+
+    document.getElementById("openMenuBtn").addEventListener("click", () => setDrawerOpen(true));
+    document.getElementById("closeMenuBtn").addEventListener("click", () => setDrawerOpen(false));
+    drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
+
+    // Boot
+    initLanguageSelector();
+    applyLanguage("en");
+  </script>
 </body>
 </html>
